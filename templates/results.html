@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Рейтинг грантовых фондов — GrantFinder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        th:first-child {
+            width: 80px;
+            text-align: center;
+        }
+        th:last-child {
+            width: 300px;
+            text-align: center;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .rank {
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+            color: #4CAF50;
+        }
+        .fund-name a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+        .fund-name a:hover {
+            text-decoration: underline;
+        }
+        .score-value {
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .percentage {
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.5s ease;
+        }
+        /* ДОБАВЛЕНО: Стили для кнопок */
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #757575;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #616161;
+        }
+        .btn-primary {
+            background: #4CAF50;
+        }
+        .btn-primary:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Рейтинг грантовых фондов</h1>
+    <div class="subtitle">{{ scenario }} / {{ direction }}</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Место</th>
+                <th>Фонд</th>
+                <th>Индекс пригодности</th>
+                <th>Относительный балл</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td class="rank rank-{{ result.rank }}">
+                    {{ result.rank }}
+                </td>
+                <td class="fund-name">
+                    <a href="/fund/{{ result.fund_id }}">{{ result.name }}</a>
+                </td>
+                <td class="score-value">
+                     {{ result.score | round(3) }}
+                </td>
+                <td>
+                    <div class="percentage">{{ result.percentage }}%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ result.percentage }}%"></div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="buttons">
+        <a href="/" class="btn btn-primary"> На главную</a>
+        <a href="javascript:history.back()" class="btn">← Назад</a>
+    </div>
+</body>
+</html>
